@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% block body %}
+<h1>Shipments</h1>
+{% if prods %}<div class="card">
+    <form method="post" class="grid">
+        <label>Type<select name="direction">
+                <option>Export</option>
+                <option>Import</option>
+            </select></label>
+        <label>Product<select name="product_id">{% for p in prods %}<option value="{{ p.id }}">{{ p.name }}</option>{%
+                endfor %}</select></label>
+        <label>Quantity<input name="quantity" type="number" min="1" required></label>
+        <label>Partner<input name="partner" required></label>
+        <label>Country<input name="country" required></label>
+        <label>Incoterm<select name="incoterm">
+                <option>FOB</option>
+                <option>CIF</option>
+                <option>EXW</option>
+                <option>DAP</option>
+            </select></label>
+        <label>ETA<input name="eta" type="date"></label>
+        <button>Book shipment</button>
+    </form>
+</div>
+{% else %}<div class="card">Add a <a href="{{ url_for('products') }}">product</a> before booking a shipment.</div>{%
+endif %}
+<div class="card scroll">
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Partner</th>
+            <th>Country</th>
+            <th>Terms</th>
+            <th>ETA</th>
+            <th>Value</th>
+            <th>Status</th>
+        </tr>
+        {% for s in items %}<tr>
+            <td class="{{ s.direction }}">{{ s.direction }}</td>
+            <td>{{ s.product.name }}</td>
+            <td>{{ s.quantity }}</td>
+            <td>{{ s.partner }}</td>
+            <td>{{ s.country }}</td>
+            <td>{{ s.incoterm }}</td>
+            <td>{{ s.eta or "-" }}</td>
+            <td>${{ "{:,.0f}".format(s.value) }}</td>
+            <td>
+                <form method="post" action="{{ url_for('set_status', sid=s.id) }}"><select name="status"
+                        onchange="this.form.submit()" aria-label="Status">
+                        {% for st in statuses %}<option {{ "selected" if st==s.status }}>{{ st }}</option>{% endfor
+                        %}</select></form>
+            </td>
+        </tr>
+        {% else %}<tr>
+            <td colspan="9">No shipments yet.</td>
+        </tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}

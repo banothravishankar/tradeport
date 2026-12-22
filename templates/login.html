@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:420px;margin:40px auto">
+    <h1>{{ "Log in" if mode=="login" else "Create your account" }}</h1>
+    <form method="post">
+        {% if mode=="register" %}<label>Company name<input name="company" required style="width:100%"></label>{% endif
+        %}
+        <label>Email<input type="email" name="email" required style="width:100%"></label>
+        <label>Password<input type="password" name="password" required style="width:100%"></label>
+        <button style="margin-top:10px">{{ "Log in" if mode=="login" else "Create account" }}</button>
+    </form>
+    {% if mode=="login" %}
+    <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <p><small>Demo: demo@tradeport.test / demo1234</small></p>
+    {% else %}<p>Have an account? <a href="{{ url_for('login_page') }}">Log in</a></p>{% endif %}
+</div>{% endblock %}

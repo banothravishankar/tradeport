@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ current_user.company }}</h1>
+<div class="stats">
+    <div><strong>${{ "{:,.0f}".format(exp) }}</strong>Export value</div>
+    <div><strong>${{ "{:,.0f}".format(imp) }}</strong>Import value</div>
+    <div><strong>{{ open_ }}</strong>Open shipments</div>
+    <div><strong>{{ n }}</strong>Total shipments</div>
+</div>
+<div class="card">
+    <h2>Latest shipments</h2>
+    {% if ships %}<div class="scroll">
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Product</th>
+                <th>Partner</th>
+                <th>Country</th>
+                <th>Value</th>
+                <th>Status</th>
+            </tr>
+            {% for s in ships %}<tr>
+                <td class="{{ s.direction }}">{{ s.direction }}</td>
+                <td>{{ s.product.name }}</td>
+                <td>{{ s.partner }}</td>
+                <td>{{ s.country }}</td>
+                <td>${{ "{:,.0f}".format(s.value) }}</td>
+                <td><span class="tag">{{ s.status }}</span></td>
+            </tr>{% endfor %}
+        </table>
+    </div>{% else %}<p>No shipments yet. <a href="{{ url_for('shipments') }}">Book your first shipment</a>.</p>{% endif
+    %}
+</div>
+{% endblock %}

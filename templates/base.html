@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TradePort</title>
+    <style>
+        :root {
+            --ink: #10212e;
+            --sea: #12304a;
+            --bg: #f2f5f7;
+            --line: #d3dde4;
+            --teal: #0f7b6c;
+            --amber: #c98a0b;
+            --card: #fff
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--bg)
+        }
+
+        nav {
+            background: var(--sea);
+            color: #fff;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 12px 24px;
+            flex-wrap: wrap
+        }
+
+        nav b {
+            font-size: 18px;
+            margin-right: auto;
+            letter-spacing: .3px
+        }
+
+        nav a {
+            color: #cfe0ec;
+            text-decoration: none
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: #fff;
+            text-decoration: underline
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 24px auto;
+            padding: 0 16px
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 16px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px
+        }
+
+        .stats div {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--teal);
+            padding: 12px 14px
+        }
+
+        .stats div:nth-child(2) {
+            border-left-color: var(--amber)
+        }
+
+        .stats strong {
+            display: block;
+            font-size: 24px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            margin: 2px 0
+        }
+
+        button {
+            background: var(--teal);
+            color: #fff;
+            border-color: var(--teal);
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--amber)
+        }
+
+        form.grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 8px;
+            align-items: end
+        }
+
+        label {
+            font-size: 14px;
+            display: block
+        }
+
+        .flash {
+            background: #fff4d6;
+            border: 1px solid var(--amber);
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            border-radius: 4px
+        }
+
+        .tag {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            background: #e3edf3
+        }
+
+        .Export {
+            color: var(--teal);
+            font-weight: 600
+        }
+
+        .Import {
+            color: var(--amber);
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+    <nav><b>TradePort</b>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('products') }}">Products</a>
+        <a href="{{ url_for('shipments') }}">Shipments</a><a href="{{ url_for('logout') }}">Log out</a>
+        {% endif %}
+    </nav>
+    <main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+        {% block body %}{% endblock %}</main>
+</body>
+
+</html>
